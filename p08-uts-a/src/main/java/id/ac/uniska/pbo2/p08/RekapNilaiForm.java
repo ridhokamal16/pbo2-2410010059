@@ -29,80 +29,122 @@ public class RekapNilaiForm extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        jPanel1 = new javax.swing.JPanel();
+        formPanel = new javax.swing.JPanel();
         npmLabel = new javax.swing.JLabel();
         namaLabel = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        jTextField5 = new javax.swing.JTextField();
+        tugasLabel = new javax.swing.JLabel();
+        utsLabel = new javax.swing.JLabel();
+        uasLabel = new javax.swing.JLabel();
+        npmField = new javax.swing.JTextField();
+        namaField = new javax.swing.JTextField();
+        tugasField = new javax.swing.JTextField();
+        utsField = new javax.swing.JTextField();
+        uasField = new javax.swing.JTextField();
+        simpanButton = new javax.swing.JButton();
+        bersihkanButton = new javax.swing.JButton();
+        pesanLabel = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblNilai = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setLayout(new java.awt.GridBagLayout());
+        formPanel.setLayout(new java.awt.GridBagLayout());
 
         npmLabel.setText("NPM");
-        jPanel1.add(npmLabel, new java.awt.GridBagConstraints());
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        formPanel.add(npmLabel, gridBagConstraints);
 
         namaLabel.setText("Nama");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
-        jPanel1.add(namaLabel, gridBagConstraints);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        formPanel.add(namaLabel, gridBagConstraints);
 
-        jLabel3.setText("Nilai Tugas");
+        tugasLabel.setText("Nilai Tugas");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        jPanel1.add(jLabel3, gridBagConstraints);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        formPanel.add(tugasLabel, gridBagConstraints);
 
-        jLabel4.setText("Nilai UTS");
+        utsLabel.setText("Nilai UTS");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
-        jPanel1.add(jLabel4, gridBagConstraints);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        formPanel.add(utsLabel, gridBagConstraints);
 
-        jLabel5.setText("Nilai UAS");
+        uasLabel.setText("Nilai UAS");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
-        jPanel1.add(jLabel5, gridBagConstraints);
-
-        jTextField1.setText("jTextField1");
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        formPanel.add(uasLabel, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
-        jPanel1.add(jTextField1, gridBagConstraints);
-
-        jTextField2.setText("jTextField2");
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        formPanel.add(npmField, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
-        jPanel1.add(jTextField2, gridBagConstraints);
-
-        jTextField3.setText("jTextField3");
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        formPanel.add(namaField, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
-        jPanel1.add(jTextField3, gridBagConstraints);
-
-        jTextField4.setText("jTextField4");
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        formPanel.add(tugasField, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
-        jPanel1.add(jTextField4, gridBagConstraints);
-
-        jTextField5.setText("jTextField5");
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        formPanel.add(utsField, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
-        jPanel1.add(jTextField5, gridBagConstraints);
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        formPanel.add(uasField, gridBagConstraints);
 
-        getContentPane().add(jPanel1, java.awt.BorderLayout.LINE_START);
+        simpanButton.setText("Simpan");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        formPanel.add(simpanButton, gridBagConstraints);
+
+        bersihkanButton.setText("Bersihkan");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 7;
+        formPanel.add(bersihkanButton, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        formPanel.add(pesanLabel, gridBagConstraints);
+
+        getContentPane().add(formPanel, java.awt.BorderLayout.LINE_START);
+
+        tblNilai.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "NPM", "Nama", "Tugas", "UTS", "UAS", "Akhir", "Huruf"
+            }
+        ));
+        jScrollPane1.setViewportView(tblNilai);
+
+        getContentPane().add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -133,16 +175,21 @@ public class RekapNilaiForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
+    private javax.swing.JButton bersihkanButton;
+    private javax.swing.JPanel formPanel;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField namaField;
     private javax.swing.JLabel namaLabel;
+    private javax.swing.JTextField npmField;
     private javax.swing.JLabel npmLabel;
+    private javax.swing.JLabel pesanLabel;
+    private javax.swing.JButton simpanButton;
+    private javax.swing.JTable tblNilai;
+    private javax.swing.JTextField tugasField;
+    private javax.swing.JLabel tugasLabel;
+    private javax.swing.JTextField uasField;
+    private javax.swing.JLabel uasLabel;
+    private javax.swing.JTextField utsField;
+    private javax.swing.JLabel utsLabel;
     // End of variables declaration//GEN-END:variables
 }
