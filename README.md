@@ -193,3 +193,43 @@ deklrasi AI :
 1.memperbaiki code yang error
 2.mengecek apakah sudah sesuai kriteria di modul
 3.menjawab eksperimen 5
+
+
+# p010-mvc-siperpus
+# Jawaban eksperimen Praktikum 6;
+[Jawaban eksperimen praktikum 6.txt](https://github.com/user-attachments/files/35537358/Jawaban.eksperimen.praktikum.6.txt)Jawaban eksperimen praktikum 6
+
+1.Mengganti BukuDaoMemori.denganContoh() menjadi new BukuDaoMemori():
+  
+  Yang tampil: Tabel data buku kosong (0 baris, Menampilkan 0 buku) karena tidak ada data awal yang dimuat.
+  
+  Kelas yang perlu diubah: Tidak ada kelas lain yang wajib diubah cukup untuk menampilkan kondisi kosong tersebut;    cukup di AplikasiBuku saja (atau jika ingin mengisi data secara terprogram, barulah memanggil dao.tambah(...) di tempat perakitan aplikasi).
+
+
+2.Menambahkan buku berkode PBO-001:
+
+  Setelah muncul pesan kesalahan kode ganda, dialog Tambah Buku muncul kembali dengan seluruh isian sebelumnya  tetap terisi (kode, judul, penulis, tahun, dan stok) karena di BukuController.tambah() variabel isian hasil dialog dikirimkan kembali sebagai argumen awal pada perulangan while (true). Pengguna tinggal memperbaiki kode tanpa mengetik ulang data lainnya.
+
+
+3.Memindahkan dao.hapus(...) ke dalam PanelBuku:
+
+  Kelas yang harus diimpor: BukuDao (dari id.ac.uniska.pbo2.siperpus.dao) dan kemungkinan Buku / List jika mengolah data/modelnya.
+
+  Alasan melanggar MVC: View (PanelBuku) seharusnya hanya mengatur tampilan dan interaksi UI, sedangkan akses/manipulasi data melalui DAO adalah tugas model/controller. Jika view memanggil DAO langsung, view menjadi terikat pada logika penyimpanan data dan melanggar aturan bahwa view tidak memanggil DAO secara langsung.
+
+
+4.Menambahkan List<Buku> stokHabis(); pada interface BukuDao:
+
+  Kelas yang langsung gagal dikompilasi: BukuDaoMemori (serta implementasi BukuDao lain yang ada, seperti BukuDaoJdbc jika sudah dibuat).
+
+  Alasan: Di Java, kelas yang mengimplementasikan (implements) sebuah interface wajib mengimplementasikan seluruh method abstrak di dalamnya; jika belum, kompilator akan menolaknya.
+
+
+5.Menambahkan tombol Cetak ke PanelBuku tanpa membuat event:
+
+  Kelas yang perlu diubah: BukuController (dan tambahkan getter tombolnya di PanelBuku agar controller dapat memasang ActionListener).
+
+  Alasan bukan PanelBuku: Sesuai pola MVC pada modul, view hanya menyediakan komponen dan getter, sedangkan penanganan aksi/logika saat tombol ditekan diatur oleh controller.
+
+# Deklarasi penggunaan AI: alat yang dipakai dan untuk keperluan apa, atau pernyataan tidak memakai AI.
+[Deklarasi penggunaan AI P10.txt](https://github.com/user-attachments/files/35537369/Deklarasi.penggunaan.AI.P10.txt)
