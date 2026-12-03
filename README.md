@@ -233,3 +233,53 @@ deklrasi AI :
 
 # Deklarasi penggunaan AI: alat yang dipakai dan untuk keperluan apa, atau pernyataan tidak memakai AI.
 [Deklarasi penggunaan AI P10.txt](https://github.com/user-attachments/files/35537369/Deklarasi.penggunaan.AI.P10.txt)
+
+
+# p11-jdbc-dasar
+# Tangkapan layar (screenshot) keluaran CrudAnggotaKonsol:
+<img width="313" height="24" alt="Screenshot 2026-12-03 091915" src="https://github.com/user-attachments/assets/6b3ed854-ee85-4bcb-9850-9994241d0154" />
+<img width="623" height="21" alt="Screenshot 2026-12-03 091902" src="https://github.com/user-attachments/assets/a629454f-97aa-494e-a699-b25a693d0a02" />
+<img width="406" height="257" alt="Screenshot 2026-12-03 091840" src="https://github.com/user-attachments/assets/f34d626e-0381-482b-b8d2-f4e3482b72d5" />
+<img width="336" height="331" alt="Screenshot 2026-12-03 091826" src="https://github.com/user-attachments/assets/5ef0c8b6-3782-42e6-8f8f-516adf880c4f" />
+
+# Jawaban eksperimen Praktikum 6:
+[jawaban_eksperimen_praktikum_6.txt](https://github.com/user-attachments/files/35774033/jawaban_eksperimen_praktikum_6.txt)
+A. JAWABAN EKSPERIMEN PRAKTIKUM 6 (SQL INJECTION & PENGUJIAN ERROR)
+
+1. Klik Stop di Laragon, lalu jalankan UjiKoneksi. Pesan apa yang muncul?
+   Jawaban:
+   Muncul pesan "Koneksi gagal: Communications link failure" (atau "Connection refused: connect") yang ditangkap oleh blok catch (SQLException e) pada kelas UjiKoneksi. Hal ini terjadi karena layanan server database MySQL di Laragon sedang dalam keadaan berhenti (mati), sehingga driver JDBC tidak dapat membuka sambungan jaringan ke port 3306 di localhost.
+
+2. Ganti nama config.properties menjadi config.txt, lalu jalankan UjiKoneksi. Exception apa yang terjadi dan dari method mana?
+   Jawaban:
+   Terjadi exception java.lang.IllegalStateException dengan pesan:
+   "File config.properties tidak ditemukan. Salin config.example.properties menjadi config.properties."
+   Exception tersebut dilempar dari method privat bacaKonfigurasi() pada kelas KoneksiDatabase (yang dipanggil oleh method KoneksiDatabase.buka()).
+
+3. Di CrudBukuKonsol, ubah kode PBO-101 menjadi PBO-001. Mengapa INSERT ditolak? Constraint apa yang bekerja?
+   Jawaban:
+   Perintah INSERT ditolak oleh MySQL dengan melemparkan java.sql.SQLIntegrityConstraintViolationException ("Duplicate entry 'PBO-001' for key 'buku.kode'").
+   Constraint yang bekerja adalah constraint UNIQUE pada kolom `kode` di tabel `buku` (kode 'PBO-001' sudah terdaftar pada data awal database, sehingga tidak boleh ada dua baris buku dengan kode yang sama).
+
+4. Di method cariJudul, apa yang terjadi jika baris ps.setString(1, "%" + kata + "%") dihapus?
+   Jawaban:
+   Terjadi java.sql.SQLException dengan pesan "No value specified for parameter 1". Hal ini terjadi karena perintah SQL pada method cariJudul memiliki satu placeholder tanda tanya (?) pada klausa `WHERE judul LIKE ?`, namun nilai parameternya tidak pernah diisi sebelum ps.executeQuery() dijalankan.
+
+
+
+B. PENJELASAN TAMBAHAN LATIHAN MANDIRI (CRUD ANGGOTA)
+
+Mengapa MySQL menolak penghapusan anggota dengan NPM 2410010001?
+   Jawaban:
+   Anggota dengan NPM 2410010001 (id = 1, atas nama Siti Rahmah) masih memiliki data transaksi yang tercatat pada tabel `peminjaman` (kolom `anggota_id = 1`). Karena tabel `peminjaman` memiliki constraint FOREIGN KEY (`fk_peminjaman_anggota`) yang merujuk ke `anggota(id)` tanpa opsi ON DELETE CASCADE, MySQL menolak penghapusan baris induk demi menjaga integritas referensial (referential integrity) data.
+   
+# Deklarasi penggunaan AI: alat yang dipakai dan untuk keperluan apa, atau pernyataan tidak memakai AI:
+[deklarasi_penggunaan_ai.txt](https://github.com/user-attachments/files/35774052/deklarasi_penggunaan_ai.txt)
+Alat AI yang Digunakan:
+Gemini (Google)
+
+Tujuan dan Bentuk Penggunaan:
+1. Memandu langkah demi langkah pengerjaan praktikum mulai dari persiapan database MySQL, konfigurasi proyek Maven dan MySQL Connector/J, hingga pengujian koneksi JDBC.
+2. Membantu merapikan penulisan sintaks kode Java dari modul praktikum (KoneksiDatabase, UjiKoneksi, CrudBukuKonsol, DemoSqlInjection) serta menyusun struktur method pada kelas latihan mandiri CrudAnggotaKonsol dengan PreparedStatement dan try-with-resources.
+3. Membantu menyelesaikan kendala teknis saat proses pembangunan proyek (struktur tag pom.xml) dan pengelolaan Git/GitHub (.gitignore serta sinkronisasi branch saat git push).
+4. Membantu memverifikasi pemahaman konsep atas hasil eksperimen Praktikum 6 dan constraint basis data.
