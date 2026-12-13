@@ -283,3 +283,46 @@ Tujuan dan Bentuk Penggunaan:
 2. Membantu merapikan penulisan sintaks kode Java dari modul praktikum (KoneksiDatabase, UjiKoneksi, CrudBukuKonsol, DemoSqlInjection) serta menyusun struktur method pada kelas latihan mandiri CrudAnggotaKonsol dengan PreparedStatement dan try-with-resources.
 3. Membantu menyelesaikan kendala teknis saat proses pembangunan proyek (struktur tag pom.xml) dan pengelolaan Git/GitHub (.gitignore serta sinkronisasi branch saat git push).
 4. Membantu memverifikasi pemahaman konsep atas hasil eksperimen Praktikum 6 dan constraint basis data.
+
+
+# p12-dao-jdbc-siperpus
+# Jawaban eksperimen praktikum 6
+[jawaban_eksperimen_6.txt](https://github.com/user-attachments/files/36275688/jawaban_eksperimen_6.txt)
+1. Persistensi Data (Tambah Buku Lalu Tutup & Buka Kembali Aplikasi)
+- Hasil pengamatan:
+  Buku baru yang ditambahkan melalui aplikasi langsung tersimpan ke tabel `buku` di database `pbo2_perpustakaan` pada MySQL. Saat aplikasi ditutup lalu dijalankan kembali, data buku baru tersebut tetap muncul.
+- Perbandingan dengan Pertemuan 10 (BukuDaoMemori):
+  Pada `BukuDaoMemori`, data hanya disimpan di `List` dalam memori RAM (`ArrayList`), sehingga seluruh perubahan hilang ketika aplikasi ditutup. Pada `BukuDaoJdbc`, operasi `tambah`, `ubah`, dan `hapus` dieksekusi ke MySQL melalui `PreparedStatement`, sehingga data bersifat persisten lintas sesi aplikasi.
+
+2. Penghapusan Buku yang Masih Direferensikan (PBO-001)
+- Hasil pengamatan:
+  Saat buku `PBO-001` dipilih lalu tombol Hapus ditekan, penghapusan ditolak dan aplikasi menampilkan dialog kesalahan.
+- Penyebab & sumber pesan:
+  Tabel `peminjaman` memiliki foreign key (`fk_peminjaman_buku`) yang mengacu ke kolom `id` pada tabel `buku`, dan pada data awal `PBO-001` sudah tercatat di riwayat `peminjaman`. Ketika `DELETE FROM buku WHERE id = ?` dijalankan, MySQL melempar `SQLIntegrityConstraintViolationException`. Di `BukuDaoJdbc.hapus(int id)`, exception tersebut ditangkap dan dibungkus menjadi `DataAksesException` dengan pesan bahwa buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman, lalu ditampilkan ke pengguna oleh `BukuController.jalankan(...)` melalui `view.tampilkanKesalahan(...)`.
+
+3. Perilaku Saat Layanan MySQL Dimatikan Lalu Klik Cari
+- Hasil pengamatan:
+  Ketika MySQL di Laragon dihentikan (Stop) lalu tombol Cari ditekan, aplikasi tidak crash dan menampilkan pesan kesalahan akses data beserta detail penyebab koneksi gagal. Setelah MySQL dinyalakan kembali dan tombol Cari ditekan lagi, data kembali tampil normal.
+- Alasan:
+  Setiap operasi di `BukuDaoJdbc` membuka koneksi baru lewat `Database.buka()` di dalam blok `try-with-resources`. Saat MySQL mati, `DriverManager.getConnection(...)` melempar `SQLException`, yang diubah menjadi `DataAksesException` dan ditangani oleh `BukuController.jalankan(...)` untuk menampilkan pesan kesalahan yang ramah pengguna.
+
+4. Perubahan Data Langsung di Database (GIT-001) Lalu Klik Cari
+- Hasil pengamatan:
+  Setelah judul buku dengan kode `GIT-001` diubah langsung di database menjadi `Pro Git Edisi 2` lalu tombol Cari diklik di aplikasi, baris pada tabel GUI langsung memperbarui judul tersebut.
+- Alasan:
+  `BukuController.muatData()` tidak membaca cache lama di memori, melainkan memanggil `dao.semua()` atau `dao.cari(...)` pada `BukuDaoJdbc`, yang menjalankan query `SELECT` langsung ke tabel `buku` di MySQL setiap kali aksi pencarian/pemuatan dijalankan.
+
+5. Pengujian Sementara dengan BukuDaoMemori Saat MySQL Mati
+- Hasil pengamatan:
+  Jika pembuatan DAO diubah sementara menjadi `BukuDaoMemori.denganContoh()`, aplikasi tetap dapat berjalan dan menampilkan data contoh di memori meskipun layanan MySQL dimatikan. Namun, data yang ditambah/diubah/dihapus tidak tersimpan ke MySQL dan akan hilang saat aplikasi ditutup.
+- Makna arsitektural:
+  Karena `BukuController` dan `PanelBuku` bergantung pada abstraksi interface DAO (`bukuDao` / `BukuDao`) dan bukan implementasi konkretnya, penggantian sumber data dari memori ke MySQL (atau sebaliknya) dapat dilakukan tanpa mengubah logika view maupun alur kontrol utama.
+
+# Deklarasi Penggunaan AI[Deklarasi Penggunaan AI p12.txt](https://github.com/user-attachments/files/36275708/Deklarasi.Penggunaan.AI.p12.txt)
+
+Dalam pengerjaan praktikum ini, saya menggunakan asisten AI sebagai alat bantu belajar dan debugging, meliputi:
+1. Penyesuaian konfigurasi `pom.xml`, struktur paket/file (`Database.java`, `DataAksesException.java`, `BukuDaoJdbc.java`, `BukuController.java`, dan kelas aplikasi utama), serta penyelarasan nama kelas, interface, dan method agar sesuai dengan kode proyek sebelumnya.
+2. Penelusuran penyebab pesan error kompilasi dan runtime selama pengembangan serta alur perintah Git (`git status`, `git add`, `git commit`, `git pull --rebase`, dan `git push`) melalui Command Prompt.
+3. Penyusunan draf penjelasan hasil eksperimen dan perapian dokumentasi.
+
+Seluruh kode, pengujian aplikasi terhadap database MySQL (`pbo2_perpustakaan`), verifikasi hasil eksperimen, serta push ke repository GitHub telah saya periksa, jalankan, dan pertanggungjawabkan sendiri.
