@@ -1,4 +1,4 @@
-# pbo2-2410010059
+[catatan_hasil_eksperimen_praktikum_6.txt](https://github.com/user-attachments/files/36579720/catatan_hasil_eksperimen_praktikum_6.txt)# pbo2-2410010059
 
 # p04-layout-manager
 # Jawaban pertanyaan refleksi pada bagian G:
@@ -326,3 +326,102 @@ Dalam pengerjaan praktikum ini, saya menggunakan asisten AI sebagai alat bantu b
 3. Penyusunan draf penjelasan hasil eksperimen dan perapian dokumentasi.
 
 Seluruh kode, pengujian aplikasi terhadap database MySQL (`pbo2_perpustakaan`), verifikasi hasil eksperimen, serta push ke repository GitHub telah saya periksa, jalankan, dan pertanggungjawabkan sendiri.
+
+
+# p13-exception-junit
+# Tangkapan layar (screenshot) panel Test Results yang menunjukkan 33 test lulus tanpa mengubah file test;
+<img width="658" height="359" alt="Screenshot 2026-12-19 123350" src="https://github.com/user-attachments/assets/12a1d015-cf75-49a9-8094-72ef847193f1" />
+
+
+# Catatan hasil eksperimen Praktikum 6;
+[UploEksperimen 1: Mengubah DENDA_PER_HARI dari 1000 menjadi 2000
+Perubahan:
+Pada PeminjamanService.java, konstanta DENDA_PER_HARI diubah menjadi 2000.
+
+Test yang Gagal:
+1. PeminjamanServiceTest.kembaliTerlambatDikenaiDenda()
+   - Penyebab: Assertion gagal karena nilai denda aktual menjadi 6000 (3 hari x 2000),
+     sedangkan nilai yang diharapkan (expected) adalah 3000.
+2. PeminjamanServiceTest.hitungDendaSesuaiHariTerlambat(int, long)
+   - Baris data (1, 1000) -> gagal karena aktual 2000, harapan 1000.
+   - Baris data (5, 5000) -> gagal karena aktual 10000, harapan 5000.
+
+Kesimpulan:
+Unit test berhasil mendeteksi perubahan konstanta bisnis (tarif denda per hari)
+yang tidak sesuai dengan spesifikasi aturan perpustakaan.
+
+
+Eksperimen 2: Menghapus Math.max(0, hariTerlambat) pada hitungDenda
+Perubahan:
+Pada method hitungDenda di PeminjamanService.java, baris:
+  return Math.max(0, hariTerlambat) * DENDA_PER_HARI;
+diubah menjadi:
+  return hariTerlambat * DENDA_PER_HARI;
+
+Test yang Gagal:
+1. PeminjamanServiceTest.hitungDendaSesuaiHariTerlambat(int, long)
+   - Baris data (-2, 0) -> gagal karena hasil aktual bernilai -2000,
+     sedangkan nilai yang diharapkan adalah 0.
+
+Kesimpulan:
+Tanpa Math.max(0, hariTerlambat), pengembalian buku lebih cepat dari jatuh tempo
+menghasilkan denda negatif. Test kasus batas (boundary/negative value) sangat penting
+untuk menjaga logika perhitungan tetap valid.
+
+
+Eksperimen 3: Mengomentari pemeriksaan sudahKembali() pada kembalikan
+Perubahan:
+Pada method kembalikan di PeminjamanService.java, blok pengecekan:
+  if (peminjaman.sudahKembali()) {
+      throw new AturanPeminjamanException("Buku pada peminjaman ini sudah dikembalikan.");
+  }
+dijadikan komentar.
+
+Test yang Gagal:
+1. PeminjamanServiceTest.kembalikanDuaKaliDitolak()
+   - Penyebab: assertThrows gagal karena method kembalikan tidak melempar
+     AturanPeminjamanException saat dipanggil kedua kalinya untuk peminjaman
+     yang sama (dan stok buku berisiko bertambah dua kali).
+
+Kesimpulan:
+Pemeriksaan status transaksi (sudahKembali) wajib ada untuk mencegah inkonsistensi
+data transaksi dan kesalahan jumlah stok buku.
+
+
+Eksperimen 4: Menghapus anotasi @BeforeEach pada PeminjamanServiceTest
+Perubahan:
+Menghapus anotasi @BeforeEach di atas method siapkanData() pada kelas
+PeminjamanServiceTest.java.
+
+Test yang Gagal / Error:
+- Hampir seluruh method test di PeminjamanServiceTest mengalami Error
+  (NullPointerException).
+- Penyebab: Karena siapkanData() tidak lagi dijalankan sebelum setiap test,
+  objek bukuDao, peminjamanDao, service, buku, dan anggota tetap bernilai null
+  ketika test dieksekusi.
+
+Kesimpulan:
+Anotasi @BeforeEach memastikan setiap unit test berjalan dengan data awal yang
+bersih, terisolasi, dan tidak saling memengaruhi satu sama lain.ading catatan_hasil_eksperimen_praktikum_6.txt…]()
+
+
+# Deklarasi penggunaan AI: alat yang dipakai dan untuk keperluan apa, atau pernyataan tidak memakai AI.
+[deklarasi_penggunaan_aiP13.txt](https://github.com/user-attachments/files/36579805/deklarasi_penggunaan_aiP13.txt)
+DEKLARASI PENGGUNAAN AI
+
+Alat AI yang Digunakan:
+- Gemini (Google)
+
+Keperluan Penggunaan:
+1. Memandu langkah demi langkah pengerjaan modul Praktikum 13 (mulai dari pembuatan
+   proyek Maven p13-exception-junit, penyusunan package dan kelas model/DAO/service/util,
+   hingga pengujian dengan JUnit 5).
+2. Merapikan sintaks kode dari teks PDF modul yang mengalami kesalahan pembacaan/OCR
+   (seperti penulisan anggotaId, cariId, dan pola regex pada kelas Validator).
+3. Membantu troubleshooting error selama praktikum berlangsung, antara lain:
+   - Penyesuaian nama interface BukuDao dan kontrak method pada BukuDaoMemori.
+   - Penempatan file unit test (ValidatorTest, PeminjamanServiceTest, PerpanjanganTest)
+     ke dalam Test Packages agar dependensi JUnit dikenali.
+4. Membantu menyusun panduan perintah Git/GitHub (robocopy, .gitignore, add, commit,
+   dan push) serta merapikan catatan hasil eksperimen Praktikum 6.
+
