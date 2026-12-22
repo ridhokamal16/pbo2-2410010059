@@ -1,4 +1,4 @@
-[catatan_hasil_eksperimen_praktikum_6.txt](https://github.com/user-attachments/files/36579720/catatan_hasil_eksperimen_praktikum_6.txt)# pbo2-2410010059
+[jawaban_eksperimen_tugas_2.txt](https://github.com/user-attachments/files/36693253/jawaban_eksperimen_tugas_2.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693240/jawaban_eksperimen_praktikum_6.p14.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693226/jawaban_eksperimen_praktikum_6.p14.txt)[catatan_hasil_eksperimen_praktikum_6.txt](https://github.com/user-attachments/files/36579720/catatan_hasil_eksperimen_praktikum_6.txt)# pbo2-2410010059
 
 # p04-layout-manager
 # Jawaban pertanyaan refleksi pada bagian G:
@@ -424,4 +424,60 @@ Keperluan Penggunaan:
      ke dalam Test Packages agar dependensi JUnit dikenali.
 4. Membantu menyusun panduan perintah Git/GitHub (robocopy, .gitignore, add, commit,
    dan push) serta merapikan catatan hasil eksperimen Praktikum 6.
+
+# p14-transaksi-laporan
+# Jawaban eksperimen Praktikum 6 dan Tugas 2
+[UplJAWABAN EKSPERIMEN PRAKTIKUM 6 (MODUL P14 - TRANSAKSI, LAPORAN, DAN UJI KEGUNAAN)
+
+1. Di LaporanDaoJdbc.peminjamanAktif, ganti IS NULL menjadi = NULL. Apa yang tampil di halaman Peminjaman? Kembalikan seperti semula.
+Jawaban:
+Ketika kondisi `WHERE p.tanggal_kembali IS NULL` diubah menjadi `WHERE p.tanggal_kembali = NULL`, tabel "Buku yang belum dikembalikan" pada halaman Peminjaman akan tampil kosong (tidak ada baris data yang muncul).
+Hal ini terjadi karena di dalam SQL, nilai NULL merepresentasikan nilai yang tidak diketahui atau tidak ada, sehingga operator perbandingan `=` terhadap NULL tidak pernah menghasilkan nilai benar (selalu menghasilkan UNKNOWN). Oleh karena itu, pemeriksaan nilai kosong di SQL wajib menggunakan operator `IS NULL` atau `IS NOT NULL`.
+
+2. Pinjamkan buku kepada anggota yang sama sampai empat kali. Pesan apa yang muncul, dan kelas mana yang menghasilkannya?
+Jawaban:
+Saat mencoba meminjam buku ke-4 untuk anggota yang sama (yang masih memiliki 3 peminjaman aktif/belum dikembalikan), transaksi ditolak dan muncul dialog peringatan bahwa batas maksimal peminjaman aktif telah tercapai (misalnya: "Anggota sudah mencapai batas maksimal peminjaman.").
+Pesan ini dihasilkan oleh aturan bisnis di kelas `PeminjamanService` (paket `id.ac.uniska.pbo2.siperpus.service`) yang melempar `AturanPeminjamanException`, lalu ditangkap oleh `PeminjamanController` (paket `id.ac.uniska.pbo2.siperpus.controller`) untuk ditampilkan kepada pengguna melalui `view.tampilkanPeringatan(e.getMessage())`.
+
+3. Kembalikan buku dengan tanggal kembali setelah jatuh tempo. Buka tab Buku, lalu jelaskan mengapa stok langsung berubah tanpa menekan tombol apa pun.
+Jawaban:
+Ketika buku dikembalikan melewati jatuh tempo, sistem tetap menghitung denda keterlambatan dan menambah kembali stok buku di database. Saat pengguna berpindah ke tab Buku, stok langsung terlihat berubah tanpa perlu menekan tombol refresh karena `JendelaUtama` mendaftarkan event listener `stateChanged` pada `JTabbedPane` (`halamanTabStateChanged`).
+Setiap kali tab dipilih, `JendelaUtama` secara otomatis memanggil aksi refresh (`aksiSaatDibuka.get(indeks).run()`), yang untuk tab Buku menjalankan `bukuController::segarkan` sehingga data buku beserta stok terbarunya langsung dimuat ulang dari database.oading jawaban_eksperimen_praktikum_6 p14.txt…]()
+
+
+[UplJAWABAN EKSPERIMEN TUGAS 2 (MODUL P14 - TRANSAKSI, LAPORAN, DAN UJI KEGUNAAN)
+
+1. Pada halaman Laporan, isi 01/09/2026 sampai 30/09/2026 dan pilih status Terlambat. Mengapa hasilnya dapat berbeda jika dicoba pada hari lain?
+Jawaban:
+Karena pada `LaporanController`, filter status "Terlambat" menggunakan tanggal hari ini (`LocalDate.now()`) sebagai tanggal acuan (`acuan`). Di dalam `LaporanDaoJdbc`, query SQL memeriksa kondisi `p.tanggal_kembali IS NULL AND p.jatuh_tempo < ?` dengan parameter `acuan` tersebut.
+Jika aplikasi dijalankan pada hari lain, nilai `LocalDate.now()` ikut berubah sehingga buku yang sebelumnya belum melewati jatuh tempo dapat berubah statusnya menjadi terlambat, atau sebaliknya, sehingga jumlah transaksi yang cocok pada filter "Terlambat" bisa berbeda.
+
+2. Klik Ekspor CSV, lalu buka file di Excel. Apakah kolom Denda dapat dijumlahkan dengan rumus SUM?
+Jawaban:
+Ya, kolom Denda dapat langsung dijumlahkan dengan rumus `=SUM(...)` di Excel. Hal ini karena pada `TableModel` (`BarisLaporanTableModel` dan `RekapBukuTableModel`), nilai kolom Denda disimpan sebagai angka (`Long`), bukan sebagai teks terformat seperti `"Rp3.000"`.
+Saat diekspor oleh `EksporCsv`, nilai yang ditulis ke file CSV adalah angka murni (misalnya `3000` atau `0`) sehingga Excel langsung mengenalinya sebagai tipe data numerik yang bisa dihitung, sedangkan format tampilan `"Rp"` hanya ditambahkan oleh `RupiahRenderer` di antarmuka tabel GUI.
+
+3. Klik Cetak dan pilih Microsoft Print to PDF. Periksa judul dan nomor halaman pada file PDF.
+Jawaban:
+Saat tombol Cetak diklik dan dicetak menggunakan Microsoft Print to PDF, hasil file PDF menampilkan tabel laporan yang disesuaikan dengan lebar kertas (`JTable.PrintMode.FIT_WIDTH`).
+Pada bagian atas (header) tertulis judul laporan beserta rentang tanggal yang dipilih (misalnya "Laporan Peminjaman - SiPerpus" atau "SiPerpus, Daftar Peminjaman ... sampai ..."), dan pada bagian bawah (footer) tercantum nomor halaman (format "Halaman 1", dan seterusnya jika data lebih dari satu halaman).oading jawaban_eksperimen_tugas_2.txt…]()
+
+
+# Tangkapan layar (screenshot) Test Results dengan 39 test lulus
+<img width="629" height="232" alt="Screenshot 2026-12-22 121131" src="https://github.com/user-attachments/assets/64c2621d-cca0-484f-8279-aa0d1ebcad7b" />
+
+
+# Deklarasi penggunaan AI: alat yang dipakai dan untuk keperluan apa, atau pernyataan tidak memakai AI
+[deklarasi_penggunaan_ai P14.txt](https://github.com/user-attachments/files/36693237/deklarasi_penggunaan_ai.P14.txt)
+DEKLARASI PENGGUNAAN KECERDASAN BUATAN (AI)
+
+Alat AI yang Digunakan:
+- Gemini (Google)
+
+Keperluan Penggunaan:
+1. Membantu menganalisis dan memperbaiki masalah konfigurasi file `config.properties` (ekstensi ganda dan perbedaan direktori kerja NetBeans dengan folder repositori).
+2. Membantu menyusun dan mengintegrasikan kode `PanelLaporan.java`, `LaporanController.java`, dan `AplikasiSiPerpus.java` agar tab Laporan (Daftar Peminjaman, Rekap per Buku, filter tanggal/status, Ekspor CSV, dan Cetak) dapat berjalan.
+3. Membantu membuat dan menyesuaikan unit test tambahan `LaporanTest.java` (termasuk penanganan konstruktor record `BarisLaporan` dan proxy `LaporanDao`) sehingga seluruh 39 unit test lulus tanpa error.
+4. Membantu merumuskan langkah Git (staging, commit, push, serta penghapusan `config.properties` dari tracking Git menggunakan `git rm --cached` dan pembaruan `.gitignore`).
+5. Membantu menyusun draf jawaban eksperimen Praktikum 6 dan Tugas 2 berdasarkan materi modul praktikum.
 
