@@ -1,0 +1,9 @@
+# Hasil build Maven
+target/
+
+# File konfigurasi database pribadi
+config.properties
+
+# Pengaturan pribadi NetBeans
+nbproject/private/
+nbactions.xml
