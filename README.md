@@ -7,6 +7,7 @@
 
 # 3. Riwayat `git log --oneline`
 <img width="935" height="128" alt="git-log png" src="https://github.com/user-attachments/assets/e0d8728b-13eb-49af-a2e8-ef788330bf93" />
+<img width="456" height="48" alt="image" src="https://github.com/user-attachments/assets/6eb7b247-6d83-4430-bd3c-ca08fe655409" />
 
 
 # p04-layout-manager
