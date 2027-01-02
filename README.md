@@ -1,4 +1,4 @@
-# P01 - Halo Java
+[eksperimen.praktikum.4-p06.txt](https://github.com/user-attachments/files/37100436/eksperimen.praktikum.4-p06.txt)# P01 - Halo Java
 # 1. Output `HaloPBO2` (NetBeans Output & Versi Java)
 <img width="761" height="380" alt="halopbo2 png" src="https://github.com/user-attachments/assets/fa7c723f-4040-444f-8ca9-578b2de6e289" />
 
@@ -141,29 +141,23 @@ Saya Menggunakan Ai untuk :
 <img width="179" height="188" alt="Screenshot 2026-11-01 211202" src="https://github.com/user-attachments/assets/fe685240-f54e-4b12-8c77-1aa09900b7de" />
 
 # Jawaban eksperimen Praktikum 4:
-1.Ketik huruf pada isian NPM. Apa yang terjadi dan baris mana di npmFieldKeyTyped yang menyebabkannya?
-	Jawaban: Huruf tidak akan tertulis atau diabaikan pada input NPM karena kode pemrogramannya hanya 	mengizinkan angka (biasanya menggunakan pengecekan karakter/validasi digit pada fungsi npmFieldKeyTyped).
+[Upl1. Ketik huruf pada isian NPM. Apa yang terjadi dan baris mana di npmFieldKeyTyped yang menyebabkannya?
+   Jawaban: Huruf tidak tertulis / diabaikan pada input NPM karena handler keyTyped menyaring karakter non-digit dan memanggil evt.consume() (pada implementasi praktikum, baris pengecekan `!Character.isDigit(c)` yang diikuti `evt.consume()`, kecuali tombol kontrol seperti Backspace/Delete).
 
+2. Isi email dengan siti@, lalu tekan Tab. Kapan pesan kesalahan muncul?
+   Jawaban: Pesan kesalahan muncul saat event focusLost terpicu ketika fokus berpindah dari emailField (misalnya setelah menekan Tab atau klik komponen lain), karena validasi format email dijalankan saat kehilangan fokus.
 
-2.Isi email dengan siti@, lalu tekan Tab. Kapan pesan kesalahan muncul?
-	Jawaban: Pesan kesalahan muncul ketika fokus berpindah dari kotak teks email (setelah menekan tombol Tab 	atau keluar dari isian) yang mendeteksi format email tidak lengkap.
+3. Klik isian Nama tanpa mengetik, lalu tekan Tab. Mengapa tidak ada pesan kesalahan?
+   Jawaban: Pada pemeriksaan focusLost untuk Nama (jika hanya mengecek format/isi saat tidak kosong atau belum memanggil Validator.wajibDiisi), kolom kosong yang hanya dilewati tidak memunculkan pesan error di label validasi; validasi wajib diisi baru dicegah/ditampilkan saat tombol Daftar ditekan (dan pada praktikum ini juga menyoroti perlunya konsistensi pemeriksaan focusLost agar error langsung terlihat).
 
+4. Centang persetujuan, lalu klik Daftar dengan form kosong. Isian mana yang mendapat fokus?
+   Jawaban: npmField mendapat fokus pertama (requestFocusInWindow()), karena NPM adalah field pertama pada urutan pengisian form dan menjadi titik awal koreksi saat validasi gagal.
 
-3.Klik isian Nama tanpa mengetik, lalu tekan Tab. Mengapa tidak ada pesan kesalahan?
-	Jawaban: Tidak ada pesan kesalahan karena kolom tersebut belum diisi atau dianggap belum memicu validasi 	format (atau validasi baru aktif saat tombol Daftar diklik).
+5. Tekan tombol Alt bersama huruf N. Isian mana yang mendapat fokus, dan properti apa yang mengaturnya?
+   Jawaban: npmField mendapat fokus (pada FormAnggota, NpmLabel dipasang labelFor ke NpmField dan displayedMnemonic 'N'; pada label Nama, pasangan displayedMnemonic dan labelFor menghubungkan label secara semantik/aksesibilitas ke field Nama agar alat bantu baca mengenali pasangannya dan pintasan keyboard memindahkan fokus ke field terkait).
 
-
-4.Centang persetujuan, lalu klik Daftar dengan form kosong. Isian mana yang mendapat fokus?
-	Jawaban: Isian pertama yang kosong (biasanya kolom Email atau Nama) akan otomatis mendapatkan fokus 	kembali.
-
-
-5.Tekan tombol Alt bersama huruf N. Isian mana yang mendapat fokus, dan properti apa yang mengaturnya?
-	Jawaban: Isian yang memiliki mnemonic huruf N (misalnya Nama) akan mendapat fokus. Properti yang 	mengaturnya adalah mnemonic atau displayedMnemonic (pada komponen Java Swing/GUI).
-
-
-6.Isi beberapa isian, lalu klik Batal dan pilih No. Apakah data tetap ada?
-	Jawaban: Ya, data tetap ada karena memilih "No" berarti membatalkan proses pembatalan/penutupan form, 	sehingga isian tidak dikosongkan.
-[eksperimen praktikum 4-p06.txt](https://github.com/user-attachments/files/34239147/eksperimen.praktikum.4-p06.txt)
+6. Isi beberapa isian, lalu klik Batal dan pilih No. Apakah data tetap ada?
+   Jawaban: Ya, data tetap ada karena memilih "No" pada dialog konfirmasi membatalkan aksi reset/penutupan, sehingga isian tidak dikosongkan.oading eksperimen.praktikum.4-p06.txt…]()
 
 
 # Deklarasi penggunaan AI: alat yang dipakai dan untuk keperluan apa, atau pernyataan tidak memakai AI:
