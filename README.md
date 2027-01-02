@@ -1,3 +1,14 @@
+# P01 - Halo Java
+# 1. Output `HaloPBO2` (NetBeans Output & Versi Java)
+<img width="761" height="380" alt="halopbo2 png" src="https://github.com/user-attachments/assets/fa7c723f-4040-444f-8ca9-578b2de6e289" />
+
+# 2. Output `KartuMahasiswa` (NetBeans Output)
+<img width="742" height="349" alt="kartumahasiswa png" src="https://github.com/user-attachments/assets/d367ad24-8dfd-4dd2-a71f-1e57c1dfc739" />
+
+# 3. Riwayat `git log --oneline`
+<img width="935" height="128" alt="git-log png" src="https://github.com/user-attachments/assets/e0d8728b-13eb-49af-a2e8-ef788330bf93" />
+
+
 [jawaban_eksperimen_tugas_2.txt](https://github.com/user-attachments/files/36693253/jawaban_eksperimen_tugas_2.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693240/jawaban_eksperimen_praktikum_6.p14.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693226/jawaban_eksperimen_praktikum_6.p14.txt)[catatan_hasil_eksperimen_praktikum_6.txt](https://github.com/user-attachments/files/36579720/catatan_hasil_eksperimen_praktikum_6.txt)# pbo2-2410010059
 
 # p04-layout-manager
