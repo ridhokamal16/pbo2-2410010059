@@ -152,7 +152,8 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(DataLabel, gridBagConstraints);
 
-        NpmLabel.setLabelFor(NpmLabel);
+        NpmLabel.setDisplayedMnemonic('N');
+        NpmLabel.setLabelFor(NpmField);
         NpmLabel.setText("NPM");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -163,7 +164,8 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(NpmLabel, gridBagConstraints);
 
-        NamaLabel.setLabelFor(NamaLabel);
+        NamaLabel.setDisplayedMnemonic('A');
+        NamaLabel.setLabelFor(NamaField);
         NamaLabel.setText("Nama Lengkap");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -174,7 +176,8 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(NamaLabel, gridBagConstraints);
 
-        ProdiLabel.setLabelFor(ProdiLabel);
+        ProdiLabel.setDisplayedMnemonic('P');
+        ProdiLabel.setLabelFor(ProdiCB);
         ProdiLabel.setText("Program Studi");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -185,6 +188,7 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(ProdiLabel, gridBagConstraints);
 
+        JenisLabel.setDisplayedMnemonic('J');
         JenisLabel.setLabelFor(JenisLabel);
         JenisLabel.setText("Jenis Anggota");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -209,7 +213,8 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(KontakLabel, gridBagConstraints);
 
-        EmailLabel.setLabelFor(EmailLabel);
+        EmailLabel.setDisplayedMnemonic('E');
+        EmailLabel.setLabelFor(EmailField);
         EmailLabel.setText("Email");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -220,7 +225,8 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(EmailLabel, gridBagConstraints);
 
-        NomorLabel.setLabelFor(NomorLabel);
+        NomorLabel.setDisplayedMnemonic('H');
+        NomorLabel.setLabelFor(NomorField);
         NomorLabel.setText("Nomor HP");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -231,7 +237,8 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(NomorLabel, gridBagConstraints);
 
-        AlamatLabel.setLabelFor(AlamatLabel);
+        AlamatLabel.setDisplayedMnemonic('L');
+        AlamatLabel.setLabelFor(AlamatText);
         AlamatLabel.setText("Alamat");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -242,7 +249,7 @@ setLocationRelativeTo(null);
         gridBagConstraints.insets = new java.awt.Insets(0, 2, 2, 0);
         formPanel.add(AlamatLabel, gridBagConstraints);
 
-        NpmField.setToolTipText("P");
+        NpmField.setToolTipText("Masukkan 10 digit NPM (hanya angka)");
         NpmField.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
                 NpmFieldFocusLost(evt);
@@ -302,6 +309,7 @@ setLocationRelativeTo(null);
                 NomorFieldFocusLost(evt);
             }
         });
+        NomorField.addActionListener(this::NomorFieldActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 11;
@@ -443,6 +451,10 @@ setLocationRelativeTo(null);
     private void DaftarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DaftarButtonActionPerformed
         daftar();
     }//GEN-LAST:event_DaftarButtonActionPerformed
+
+    private void NomorFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NomorFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NomorFieldActionPerformed
 
     private boolean periksaNpm() {
 return tandai(NpmField, npmPesanLabel, Validator.npm(NpmField.getText()));

@@ -150,8 +150,9 @@
             </Component>
             <Component class="javax.swing.JLabel" name="NpmLabel">
               <Properties>
+                <Property name="displayedMnemonic" type="int" value="78"/>
                 <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
-                  <ComponentRef name="NpmLabel"/>
+                  <ComponentRef name="NpmField"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="NPM"/>
               </Properties>
@@ -163,8 +164,9 @@
             </Component>
             <Component class="javax.swing.JLabel" name="NamaLabel">
               <Properties>
+                <Property name="displayedMnemonic" type="int" value="65"/>
                 <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
-                  <ComponentRef name="NamaLabel"/>
+                  <ComponentRef name="NamaField"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Nama Lengkap"/>
               </Properties>
@@ -176,8 +178,9 @@
             </Component>
             <Component class="javax.swing.JLabel" name="ProdiLabel">
               <Properties>
+                <Property name="displayedMnemonic" type="int" value="80"/>
                 <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
-                  <ComponentRef name="ProdiLabel"/>
+                  <ComponentRef name="ProdiCB"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Program Studi"/>
               </Properties>
@@ -189,6 +192,7 @@
             </Component>
             <Component class="javax.swing.JLabel" name="JenisLabel">
               <Properties>
+                <Property name="displayedMnemonic" type="int" value="74"/>
                 <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
                   <ComponentRef name="JenisLabel"/>
                 </Property>
@@ -218,8 +222,9 @@
             </Component>
             <Component class="javax.swing.JLabel" name="EmailLabel">
               <Properties>
+                <Property name="displayedMnemonic" type="int" value="69"/>
                 <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
-                  <ComponentRef name="EmailLabel"/>
+                  <ComponentRef name="EmailField"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Email"/>
               </Properties>
@@ -231,8 +236,9 @@
             </Component>
             <Component class="javax.swing.JLabel" name="NomorLabel">
               <Properties>
+                <Property name="displayedMnemonic" type="int" value="72"/>
                 <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
-                  <ComponentRef name="NomorLabel"/>
+                  <ComponentRef name="NomorField"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Nomor HP"/>
               </Properties>
@@ -244,8 +250,9 @@
             </Component>
             <Component class="javax.swing.JLabel" name="AlamatLabel">
               <Properties>
+                <Property name="displayedMnemonic" type="int" value="76"/>
                 <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
-                  <ComponentRef name="AlamatLabel"/>
+                  <ComponentRef name="AlamatText"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Alamat"/>
               </Properties>
@@ -257,7 +264,7 @@
             </Component>
             <Component class="javax.swing.JTextField" name="NpmField">
               <Properties>
-                <Property name="toolTipText" type="java.lang.String" value="P"/>
+                <Property name="toolTipText" type="java.lang.String" value="Masukkan 10 digit NPM (hanya angka)"/>
               </Properties>
               <Events>
                 <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="NpmFieldFocusLost"/>
@@ -325,6 +332,7 @@
               </Properties>
               <Events>
                 <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="NomorFieldFocusLost"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="NomorFieldActionPerformed"/>
               </Events>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
