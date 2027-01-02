@@ -1,4 +1,4 @@
-[eksperimen.praktikum.4-p06.txt](https://github.com/user-attachments/files/37100436/eksperimen.praktikum.4-p06.txt)# P01 - Halo Java
+# P01 - Halo Java
 # 1. Output `HaloPBO2` (NetBeans Output & Versi Java)
 <img width="761" height="380" alt="halopbo2 png" src="https://github.com/user-attachments/assets/fa7c723f-4040-444f-8ca9-578b2de6e289" />
 
@@ -158,6 +158,8 @@ Saya Menggunakan Ai untuk :
 
 6. Isi beberapa isian, lalu klik Batal dan pilih No. Apakah data tetap ada?
    Jawaban: Ya, data tetap ada karena memilih "No" pada dialog konfirmasi membatalkan aksi reset/penutupan, sehingga isian tidak dikosongkan.oading eksperimen.praktikum.4-p06.txt…]()
+[eksperimen.praktikum.4-p06.txt](https://github.com/user-attachments/files/37100436/eksperimen.praktikum.4-p06.txt)
+   
 
 
 # Deklarasi penggunaan AI: alat yang dipakai dan untuk keperluan apa, atau pernyataan tidak memakai AI:
