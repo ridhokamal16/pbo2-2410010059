@@ -9,8 +9,6 @@
 <img width="935" height="128" alt="git-log png" src="https://github.com/user-attachments/assets/e0d8728b-13eb-49af-a2e8-ef788330bf93" />
 
 
-[jawaban_eksperimen_tugas_2.txt](https://github.com/user-attachments/files/36693253/jawaban_eksperimen_tugas_2.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693240/jawaban_eksperimen_praktikum_6.p14.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693226/jawaban_eksperimen_praktikum_6.p14.txt)[catatan_hasil_eksperimen_praktikum_6.txt](https://github.com/user-attachments/files/36579720/catatan_hasil_eksperimen_praktikum_6.txt)# pbo2-2410010059
-
 # p04-layout-manager
 # Jawaban pertanyaan refleksi pada bagian G:
 Mengapa Null Layout dan Absolute Layout sebaiknya dihindari?   Karena posisi dan ukuran komponen diatur secara manual berdasarkan koordinat piksel mutlak, sehingga tampilan form tidak responsif—akan berantakan, terpotong, atau bertumpuk saat ukuran jendela diubah atau dibuka di layar dengan resolusi berbeda.
@@ -472,6 +470,9 @@ Saat diekspor oleh `EksporCsv`, nilai yang ditulis ke file CSV adalah angka murn
 Jawaban:
 Saat tombol Cetak diklik dan dicetak menggunakan Microsoft Print to PDF, hasil file PDF menampilkan tabel laporan yang disesuaikan dengan lebar kertas (`JTable.PrintMode.FIT_WIDTH`).
 Pada bagian atas (header) tertulis judul laporan beserta rentang tanggal yang dipilih (misalnya "Laporan Peminjaman - SiPerpus" atau "SiPerpus, Daftar Peminjaman ... sampai ..."), dan pada bagian bawah (footer) tercantum nomor halaman (format "Halaman 1", dan seterusnya jika data lebih dari satu halaman).oading jawaban_eksperimen_tugas_2.txt…]()
+
+[jawaban_eksperimen_tugas_2.txt](https://github.com/user-attachments/files/36693253/jawaban_eksperimen_tugas_2.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693240/jawaban_eksperimen_praktikum_6.p14.txt)[jawaban_eksperimen_praktikum_6 p14.txt](https://github.com/user-attachments/files/36693226/jawaban_eksperimen_praktikum_6.p14.txt)[catatan_hasil_eksperimen_praktikum_6.txt](https://github.com/user-attachments/files/36579720/catatan_hasil_eksperimen_praktikum_6.txt)# pbo2-2410010059
+
 
 
 # Tangkapan layar (screenshot) Test Results dengan 39 test lulus
